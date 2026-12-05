@@ -1,5 +1,7 @@
 const form = document.querySelector("#task-form");
-const input = document.querySelector("#task-input");
+const taskInput = document.querySelector("#task-input");
+const subjectInput = document.querySelector("#subject-input");
+const dueDateInput = document.querySelector("#due-date");
 const taskList = document.querySelector("#task-list");
 const emptyState = document.querySelector("#empty-state");
 const taskCount = document.querySelector("#task-count");
@@ -10,13 +12,24 @@ function saveTasks() {
   localStorage.setItem("studentTasks", JSON.stringify(tasks));
 }
 
+function formatDate(dateString) {
+  if (!dateString) return "";
+
+  const date = new Date(`${dateString}T00:00:00`);
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
 function renderTasks() {
   taskList.replaceChildren();
   emptyState.hidden = tasks.length > 0;
 
-  const remainingTasks = tasks.filter(task => !task.completed).length;
+  const remaining = tasks.filter(task => !task.completed).length;
   taskCount.textContent =
-    `${remainingTasks} ${remainingTasks === 1 ? "task" : "tasks"} left`;
+    `${remaining} ${remaining === 1 ? "task" : "tasks"} left`;
 
   tasks.forEach(task => {
     const item = document.createElement("li");
@@ -33,9 +46,24 @@ function renderTasks() {
       renderTasks();
     });
 
+    const details = document.createElement("div");
+    details.className = "task-details";
+
     const text = document.createElement("span");
     text.className = "task-text";
     text.textContent = task.text;
+
+    const meta = document.createElement("small");
+    meta.className = "task-meta";
+
+    const info = [];
+    if (task.subject) info.push(`📚 ${task.subject}`);
+    if (task.dueDate) info.push(`🗓️ Due ${formatDate(task.dueDate)}`);
+
+    meta.textContent = info.join(" · ");
+    meta.hidden = info.length === 0;
+
+    details.append(text, meta);
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
@@ -48,7 +76,7 @@ function renderTasks() {
       renderTasks();
     });
 
-    item.append(checkbox, text, deleteButton);
+    item.append(checkbox, details, deleteButton);
     taskList.append(item);
   });
 }
@@ -56,19 +84,24 @@ function renderTasks() {
 form.addEventListener("submit", event => {
   event.preventDefault();
 
-  const taskText = input.value.trim();
-  if (taskText === "") return;
+  const text = taskInput.value.trim();
+  const subject = subjectInput.value.trim();
+  const dueDate = dueDateInput.value;
+
+  if (!text) return;
 
   tasks.unshift({
     id: Date.now().toString(),
-    text: taskText,
+    text,
+    subject,
+    dueDate,
     completed: false
   });
 
   saveTasks();
   renderTasks();
   form.reset();
-  input.focus();
+  taskInput.focus();
 });
 
 renderTasks();
