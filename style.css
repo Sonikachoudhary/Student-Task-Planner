@@ -7,89 +7,129 @@
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 50px 20px;
+  padding: 48px 18px;
   font-family: 'DM Sans', sans-serif;
-  color: #302b36;
-  background: #fbf8fc;
+  color: #45384e;
+  background:
+    radial-gradient(circle at 10% 10%, #f7dced 0, transparent 30%),
+    radial-gradient(circle at 90% 85%, #e4efe5 0, transparent 32%),
+    #fbf7fc;
 }
 
 .app {
-  width: min(100%, 650px);
-  margin: 0 auto;
-  padding: 40px;
-  background: white;
-  border: 1px solid #eee7f1;
-  border-radius: 24px;
-  box-shadow: 0 18px 55px #46315012;
+  width: min(100%, 620px);
+  margin: auto;
+  padding: 42px;
+  background: #fffdfd;
+  border: 1px solid #f0e4ef;
+  border-radius: 28px;
+  box-shadow: 0 20px 60px #604a6817;
 }
 
-header {
+.hero {
   text-align: center;
 }
 
+.flower {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  place-items: center;
+  background: #faeaf4;
+  border-radius: 20px;
+  font-size: 28px;
+}
+
 .eyebrow {
-  color: #9874a7;
-  font-size: 12px;
+  color: #aa7c9d;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 h1 {
-  margin-bottom: 8px;
-  font-family: 'Playfair Display', serif;
+  margin: 8px 0;
+  color: #624b6c;
+  font: 700 clamp(2.2rem, 7vw, 3rem) 'Playfair Display', Georgia, serif;
 }
 
-h1 span {
-  color: #c28ad2;
-}
-
-.subtitle,
-.count,
-.empty-state,
-footer {
-  color: #827b88;
+.subtitle {
+  margin: 0;
+  color: #8e8192;
+  font-size: 14px;
 }
 
 .task-form {
-  display: flex;
-  gap: 10px;
-  margin: 32px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin: 34px 0;
+}
+
+.task-form label {
+  align-self: end;
+  color: #705d78;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .task-form input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #eadfeb;
+  border-radius: 13px;
+  background: #fff;
+  color: #45384e;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form input:focus {
+  border-color: #ba91bd;
+  box-shadow: 0 0 0 4px #f3e9f4;
+}
+
+.task-form button {
+  grid-column: 1 / -1;
+  margin-top: 8px;
   padding: 14px;
-  border: 1px solid #e5dce9;
-  border-radius: 12px;
-  font: inherit;
-}
-
-button {
-  padding: 12px 18px;
   border: 0;
-  border-radius: 12px;
-  background: #765187;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9879a7, #bd8eaa);
   color: white;
-  font: inherit;
+  font: 600 15px 'DM Sans', sans-serif;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-button:hover {
-  background: #624172;
+.task-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #9879a733;
 }
 
 .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #eee8f0;
-  padding-bottom: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #f0e8f0;
 }
 
 h2 {
   margin: 0;
-  font-size: 18px;
+  color: #624b6c;
+  font-size: 17px;
+}
+
+.count {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f5edf6;
+  color: #896c91;
+  font-size: 12px;
 }
 
 .task-list {
@@ -102,50 +142,79 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 15px 2px;
-  border-bottom: 1px solid #f1edf2;
+  padding: 15px 4px;
+  border-bottom: 1px solid #f4eff4;
 }
 
-.task-item input {
+.task-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #765187;
+  accent-color: #9879a7;
+  cursor: pointer;
+}
+
+.task-details {
+  flex: 1;
+  min-width: 0;
 }
 
 .task-text {
-  flex: 1;
+  display: block;
   overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.task-meta {
+  display: block;
+  margin-top: 5px;
+  color: #96899a;
+  font-size: 12px;
 }
 
 .task-item.completed .task-text {
-  color: #a49ba8;
+  color: #aaa0ad;
   text-decoration: line-through;
 }
 
 .delete-button {
   padding: 7px 10px;
-  border: 1px solid #f0e8f1;
-  background: white;
-  color: #8d718f;
+  border: 1px solid #f0e3eb;
+  border-radius: 10px;
+  background: #fff8fb;
+  color: #a66f88;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #fcecf3;
 }
 
 .empty-state {
-  padding: 22px 0;
-  text-align: center;
-}
-
-footer {
-  margin-top: 28px;
+  padding: 24px 0;
+  color: #a293a5;
   text-align: center;
   font-size: 14px;
 }
 
+footer {
+  margin-top: 28px;
+  color: #a18fa4;
+  text-align: center;
+  font-size: 13px;
+}
+
 @media (max-width: 520px) {
+  body {
+    padding: 20px 12px;
+  }
+
   .app {
     padding: 28px 20px;
   }
 
   .task-form {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 }
