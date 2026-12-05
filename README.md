@@ -25,3 +25,7 @@ A simple task planner for students, built with HTML, CSS, and JavaScript.
 ## Author
 
 Sonika Choudhary
+
+## Live Demo
+
+[Open Student Task Planner](https://sonikachoudhary.github.io/Student-Task-Planner/)
