@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+      <h1>Student Task Planner <span>✦</span></h1>
+      <p class="subtitle">Make a plan. Take one step at a time.</p>
+    </header>
+
+    <form id="task-form" class="task-form">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What do you need to do?"
+        maxlength="100"
+        required
+      >
+      <button type="submit">Add task ＋</button>
+    </form>
+
+    <section>
+      <div class="section-heading">
+        <h2>Your tasks</h2>
+        <span id="task-count" class="count">0 tasks left</span>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">
+        Nothing here yet. Add your first task above 🌱
+      </p>
+    </section>
+
+    <footer>Small steps add up. You’ve got this! 🌷</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
